@@ -10,20 +10,20 @@
   />
   <meta
     name="keywords"
-    content="NDORERE Jésus Marie,  Pixplay, pixplaylite.xyz, BitTickPro, bittickpro.onrender.com, ClipSD, Bujumbura, Burundi, Full-Stack Developer, AI Engineer"
+    content="NDORERE Jésus Marie, Pixplay, pixplaylite.xyz, BitTickPro, bittickpro.onrender.com, ClipSD, Bujumbura, Burundi, Full-Stack Developer, AI Engineer"
   />
   <meta name="author" content="NDORERE Jésus Marie" />
 
-  <!-- Open Graph for Social & Search Previews -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="NDORERE Jésus Marie — Portfolio & Projects" />
   <meta
     property="og:description"
-    content="Official hub for NDORERE Jésus Marie: Pixplay, BitTickPro, ClipSD, and software engineering projects."
+    content="Official hub for NDORERE Jésus Marie: Pixplay, BitTickPro, ClipSD, CV, and software engineering projects."
   />
   <meta property="og:url" content="https://ndorerejesusmarie07.github.io" />
 
-  <!-- Structured Data (Schema.org JSON-LD) for Google & AI Entity Recognition -->
+  <!-- Structured Data (Schema.org JSON-LD) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -39,6 +39,10 @@
       "url": "https://ndorerejesusmarie07.github.io",
       "sameAs": [
         "https://github.com/ndorerejesusmarie07",
+        "https://www.linkedin.com/in/ndorerejesusmarie07",
+        "https://facebook.com/ndorerejesusmarie07",
+        "https://instagram.com/ndorerejesusmarie07",
+        "https://x.com/ndorerejm07",
         "https://pixplaylite.xyz",
         "https://pixplay.42web.io",
         "https://bittickpro.onrender.com",
@@ -48,7 +52,7 @@
     }
   </script>
 
-  <!-- Professional Vector Icons (Lucide) -->
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
@@ -64,10 +68,14 @@
       --radius: 14px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -79,7 +87,7 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -87,8 +95,10 @@
     /* Header / Hero */
     header {
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(11, 17, 32, 1) 100%);
-      padding: 48px 0 40px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.12), transparent 45%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(11, 17, 32, 1) 100%);
+      padding: 44px 0 38px;
     }
 
     .top-bar {
@@ -106,7 +116,6 @@
       gap: 10px;
       font-weight: 700;
       font-size: 1.05rem;
-      letter-spacing: 0.02em;
       color: var(--text);
       text-decoration: none;
     }
@@ -125,16 +134,16 @@
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .nav-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
+      gap: 7px;
+      padding: 8px 13px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: var(--text);
       background: var(--surface);
@@ -149,15 +158,21 @@
       transform: translateY(-1px);
     }
 
+    .nav-btn.cv-accent {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
     .hero-title {
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-subtitle {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--accent);
       font-weight: 600;
       margin-bottom: 14px;
@@ -176,6 +191,7 @@
       gap: 18px;
       font-size: 0.9rem;
       color: var(--muted);
+      margin-bottom: 22px;
     }
 
     .meta-item {
@@ -190,9 +206,45 @@
       color: var(--accent-secondary);
     }
 
-    /* Main Sections */
+    /* Social Bar */
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .social-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
     main {
-      padding: 44px 0 64px;
+      padding: 40px 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .card-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
     }
 
     .section-header {
@@ -201,14 +253,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .section-title {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.35rem;
+      font-size: 1.28rem;
       font-weight: 700;
     }
 
@@ -218,20 +270,88 @@
       color: var(--accent);
     }
 
-    /* Add Project Panel */
-    .add-project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 36px;
+    /* CV Section */
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: start;
     }
 
+    @media (max-width: 780px) {
+      .cv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cv-summary {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .cv-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cv-url-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .cv-url-box input {
+      flex: 1 1 240px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .cv-highlights {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .cv-highlights div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      padding-bottom: 8px;
+    }
+
+    .cv-highlights div:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cv-highlights span:first-child {
+      color: var(--muted);
+    }
+
+    .cv-highlights span:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Form */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
-      margin-top: 16px;
     }
 
     .field {
@@ -255,7 +375,6 @@
       color: var(--text);
       font-size: 0.93rem;
       outline: none;
-      transition: border-color 0.2s;
     }
 
     .field input:focus {
@@ -274,33 +393,29 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border: none;
       border-radius: 10px;
       background: var(--accent);
       color: #06101e;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+      text-decoration: none;
     }
 
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--muted);
       font-size: 0.88rem;
       cursor: pointer;
+      text-decoration: none;
     }
 
     .btn-secondary:hover {
@@ -322,7 +437,6 @@
     }
 
     .project-card {
-      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -379,7 +493,7 @@
     .project-desc {
       font-size: 0.92rem;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .project-url {
@@ -408,8 +522,6 @@
     }
 
     .delete-btn {
-      position: relative;
-      z-index: 2;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -448,17 +560,17 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary Links">
+          <a class="nav-btn cv-accent" id="header-cv-link" href="./cv.pdf" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="file-text"></i>
+            <span>CV / Resume</span>
+          </a>
+          <a class="nav-btn" href="#projects-section">
+            <i data-lucide="layout-grid"></i>
+            <span>Projects</span>
+          </a>
           <a class="nav-btn" href="https://github.com/ndorerejesusmarie07" target="_blank" rel="noopener noreferrer">
             <i data-lucide="github"></i>
             <span>GitHub</span>
-          </a>
-          <a class="nav-btn" href="https://pixplaylite.xyz" target="_blank" rel="noopener noreferrer">
-            <i data-lucide="globe"></i>
-            <span>Pixplay</span>
-          </a>
-          <a class="nav-btn" href="https://bittickpro.onrender.com" target="_blank" rel="noopener noreferrer">
-            <i data-lucide="trending-up"></i>
-            <span>BitTickPro</span>
           </a>
         </nav>
       </div>
@@ -467,33 +579,84 @@
       <p class="hero-subtitle">Computer Engineering Student • Full-Stack Web Developer • AI &amp; Automation Engineer</p>
       <p class="hero-bio">
         Developer based in Bujumbura, Burundi building web platforms, market analysis and automation systems,
-        and software tools across Python, Flask, Django, PHP, Java, C++, JavaScript, and SQL/PostgreSQL.
+        and software tools across Python, Flask, FastAPI, Django, PHP, Java, C++, JavaScript, and SQL/PostgreSQL.
       </p>
 
       <div class="meta-row">
-        <span class="meta-item">
-          <i data-lucide="map-pin"></i>
-          <span>Bujumbura, Burundi</span>
-        </span>
-        <span class="meta-item">
-          <i data-lucide="layers"></i>
-          <span>Full-Stack, AI &amp; Automation</span>
-        </span>
-        <span class="meta-item">
-          <i data-lucide="link"></i>
-          <span>ndorerejesusmarie07.github.io</span>
-        </span>
+        <span class="meta-item"><i data-lucide="map-pin"></i><span>Bujumbura, Burundi</span></span>
+        <span class="meta-item"><i data-lucide="layers"></i><span>Full-Stack, AI &amp; Automation</span></span>
+        <span class="meta-item"><i data-lucide="link"></i><span>ndorerejesusmarie07.github.io</span></span>
+      </div>
+
+      <div class="social-row" aria-label="Social Media Links">
+        <a class="social-chip" href="https://www.linkedin.com/in/ndorerejesusmarie07" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="linkedin"></i><span>LinkedIn</span>
+        </a>
+        <a class="social-chip" href="https://facebook.com/ndorerejesusmarie07" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="facebook"></i><span>Facebook</span>
+        </a>
+        <a class="social-chip" href="https://instagram.com/ndorerejesusmarie07" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="instagram"></i><span>Instagram</span>
+        </a>
+        <a class="social-chip" href="https://x.com/ndorerejm07" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="twitter"></i><span>X</span>
+        </a>
+        <a class="social-chip" href="https://github.com/ndorerejesusmarie07" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="github"></i><span>GitHub</span>
+        </a>
+        <a class="social-chip" href="https://t.me/ndorerejesusmarie07" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="send"></i><span>Telegram</span>
+        </a>
       </div>
     </div>
   </header>
 
   <main class="container">
+    <!-- CV / Resume Section -->
+    <section class="card-panel" id="cv-section" aria-labelledby="cv-heading">
+      <div class="section-header">
+        <h2 id="cv-heading" class="section-title">
+          <i data-lucide="file-badge-2"></i>
+          <span>CV / Resume</span>
+        </h2>
+      </div>
+
+      <div class="cv-grid">
+        <div>
+          <p class="cv-summary">
+            Shira <code>cv.pdf</code> mu folder imwe na <code>index.html</code> (canke uhindure link hepfo ngo yerekeze
+            kuri Google Drive / PDF yawe). Abashitsi bashobora gufungura canke gukuramo CV yanyu uwo mwanya.
+          </p>
+          <div class="cv-actions">
+            <a id="cv-open-btn" class="btn-primary" href="./cv.pdf" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="external-link"></i><span>Open CV</span>
+            </a>
+            <a id="cv-download-btn" class="btn-secondary" href="./cv.pdf" download="NDORERE_Jesus_Marie_CV.pdf">
+              <i data-lucide="download"></i><span>Download PDF</span>
+            </a>
+          </div>
+
+          <form id="cv-form" class="cv-url-box">
+            <input id="cv-url-input" type="url" placeholder="https://drive.google.com/... or ./cv.pdf" aria-label="CV URL" />
+            <button type="submit" class="btn-secondary">Save CV Link</button>
+          </form>
+          <p id="cv-status" class="status-note" role="status"></p>
+        </div>
+
+        <div class="cv-highlights">
+          <div><span>Education</span><span>ITN — Computer Engineering</span></div>
+          <div><span>Core Stack</span><span>Python, Flask, FastAPI, PHP, SQL</span></div>
+          <div><span>Platforms</span><span>Pixplay, BitTickPro, ClipSD</span></div>
+          <div><span>Location</span><span>Bujumbura, Burundi</span></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Add Project Form -->
-    <section class="add-project-card" aria-labelledby="add-project-heading">
-      <div class="section-header" style="margin-bottom: 0;">
+    <section class="card-panel" aria-labelledby="add-project-heading">
+      <div class="section-header">
         <h2 id="add-project-heading" class="section-title">
-          <i data-lucide="folder-plus"></i>
-          <span>Add New Project</span>
+          <i data-lucide="folder-plus"></i><span>Add New Project</span>
         </h2>
       </div>
 
@@ -501,66 +664,41 @@
         <div class="form-grid">
           <div class="field">
             <label for="project-name">Project Name</label>
-            <input
-              id="project-name"
-              type="text"
-              placeholder="e.g. BitTickPro, Pixplay, ClipSD"
-              required
-            />
+            <input id="project-name" type="text" placeholder="e.g. BitTickPro, Pixplay, ClipSD" required />
           </div>
-
           <div class="field">
             <label for="project-url">Project Link (URL)</label>
-            <input
-              id="project-url"
-              type="url"
-              placeholder="https://example.com"
-              required
-            />
+            <input id="project-url" type="url" placeholder="https://example.com" required />
           </div>
-
           <div class="field">
             <label for="project-desc">Short Description</label>
-            <input
-              id="project-desc"
-              type="text"
-              placeholder="What this platform or tool does"
-            />
+            <input id="project-desc" type="text" placeholder="What this platform or tool does" />
           </div>
-
           <div class="field">
             <label for="project-stack">Technologies</label>
-            <input
-              id="project-stack"
-              type="text"
-              placeholder="Python, Flask, PostgreSQL"
-            />
+            <input id="project-stack" type="text" placeholder="Python, Flask, PostgreSQL" />
           </div>
         </div>
 
         <div class="form-actions">
           <button type="submit" class="btn-primary">
-            <i data-lucide="plus-circle"></i>
-            <span>Add to Projects</span>
+            <i data-lucide="plus-circle"></i><span>Add to Projects</span>
           </button>
           <button type="button" id="reset-defaults-btn" class="btn-secondary">
-            <i data-lucide="rotate-ccw"></i>
-            <span>Restore Default Projects</span>
+            <i data-lucide="rotate-ccw"></i><span>Restore Default Projects</span>
           </button>
           <span id="status-note" class="status-note" role="status"></span>
         </div>
       </form>
     </section>
 
-    <!-- Projects Cards List -->
-    <section aria-labelledby="projects-list-heading">
+    <!-- Projects List -->
+    <section id="projects-section" aria-labelledby="projects-list-heading">
       <div class="section-header">
         <h2 id="projects-list-heading" class="section-title">
-          <i data-lucide="layout-grid"></i>
-          <span>Projects &amp; Platforms</span>
+          <i data-lucide="layout-grid"></i><span>Projects &amp; Platforms</span>
         </h2>
       </div>
-
       <div id="projects-grid" class="projects-grid"></div>
     </section>
   </main>
@@ -573,6 +711,7 @@
 
   <script>
     const STORAGE_KEY = "ndorere_portfolio_projects_v1";
+    const CV_STORAGE_KEY = "ndorere_portfolio_cv_url_v1";
 
     const DEFAULT_PROJECTS = [
       {
@@ -606,6 +745,9 @@
 
     function normalizeUrl(rawUrl) {
       const trimmed = rawUrl.trim();
+      if (trimmed.startsWith("./") || trimmed.startsWith("../") || trimmed.startsWith("/")) {
+        return trimmed;
+      }
       if (!/^https?:\/\//i.test(trimmed)) {
         return "https://" + trimmed;
       }
@@ -614,7 +756,7 @@
 
     function escapeHtml(text) {
       const div = document.createElement("div");
-      div.textContent = text;
+      div.textContent = String(text ?? "");
       return div.innerHTML;
     }
 
@@ -627,7 +769,7 @@
         }
         const parsed = JSON.parse(saved);
         return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PROJECTS];
-      } catch (err) {
+      } catch {
         return [...DEFAULT_PROJECTS];
       }
     }
@@ -636,93 +778,94 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
     }
 
+    function applyCvUrl(url) {
+      const safe = normalizeUrl(url || "./cv.pdf");
+      ["header-cv-link", "cv-open-btn", "cv-download-btn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = safe;
+      });
+      const input = document.getElementById("cv-url-input");
+      if (input) input.value = safe;
+    }
+
+    function initCv() {
+      const savedCv = localStorage.getItem(CV_STORAGE_KEY) || "./cv.pdf";
+      applyCvUrl(savedCv);
+
+      document.getElementById("cv-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("cv-url-input");
+        const val = normalizeUrl(input.value || "./cv.pdf");
+        localStorage.setItem(CV_STORAGE_KEY, val);
+        applyCvUrl(val);
+        document.getElementById("cv-status").textContent = "CV link saved.";
+      });
+    }
+
     function renderProjects() {
       const grid = document.getElementById("projects-grid");
       const projects = loadProjects();
 
-      grid.innerHTML = projects
-        .map((proj) => {
-          const safeUrl = escapeHtml(normalizeUrl(proj.url));
-          const safeName = escapeHtml(proj.name);
-          const safeDesc = escapeHtml(proj.description || "Software & digital project by NDORERE Jésus Marie.");
-          const safeStack = escapeHtml(proj.stack || "Web / Software");
-          const iconName = escapeHtml(proj.icon || "external-link");
+      grid.innerHTML = projects.map((proj) => {
+        const safeUrl = escapeHtml(normalizeUrl(proj.url));
+        const safeName = escapeHtml(proj.name);
+        const safeDesc = escapeHtml(proj.description || "Software & digital project by NDORERE Jésus Marie.");
+        const safeStack = escapeHtml(proj.stack || "Web / Software");
+        const iconName = escapeHtml(proj.icon || "folder-git-2");
 
-          return `
-            <a class="project-card" href="${safeUrl}" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="card-top">
-                  <span class="card-icon"><i data-lucide="${iconName}"></i></span>
-                  <span class="card-open">
-                    <span>Open</span>
-                    <i data-lucide="arrow-up-right"></i>
-                  </span>
-                </div>
-                <h3 class="project-title">${safeName}</h3>
-                <p class="project-desc">${safeDesc}</p>
-                <p class="project-url">${safeUrl}</p>
+        return `
+          <a class="project-card" href="${safeUrl}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="card-top">
+                <span class="card-icon"><i data-lucide="${iconName}"></i></span>
+                <span class="card-open"><span>Open</span><i data-lucide="arrow-up-right"></i></span>
               </div>
-              <div class="card-footer">
-                <span class="stack-badge">${safeStack}</span>
-                ${
-                  !proj.isDefault
-                    ? `<button
-                        type="button"
-                        class="delete-btn"
-                        title="Remove project"
-                        aria-label="Remove ${safeName}"
-                        data-id="${escapeHtml(proj.id)}"
-                      >
-                        <i data-lucide="trash-2"></i>
-                      </button>`
-                    : ""
-                }
-              </div>
-            </a>
-          `;
-        })
-        .join("");
+              <h3 class="project-title">${safeName}</h3>
+              <p class="project-desc">${safeDesc}</p>
+              <p class="project-url">${safeUrl}</p>
+            </div>
+            <div class="card-footer">
+              <span class="stack-badge">${safeStack}</span>
+              ${!proj.isDefault ? `
+                <button type="button" class="delete-btn" title="Remove project" aria-label="Remove ${safeName}" data-id="${escapeHtml(proj.id)}">
+                  <i data-lucide="trash-2"></i>
+                </button>` : ""}
+            </div>
+          </a>
+        `;
+      }).join("");
 
       grid.querySelectorAll(".delete-btn").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
           const id = btn.getAttribute("data-id");
-          const updated = loadProjects().filter((p) => p.id !== id);
-          saveProjects(updated);
+          saveProjects(loadProjects().filter((p) => p.id !== id));
           renderProjects();
           setStatus("Project removed.");
         });
       });
 
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function setStatus(message) {
       const note = document.getElementById("status-note");
       note.textContent = message;
       setTimeout(() => {
-        if (note.textContent === message) {
-          note.textContent = "";
-        }
+        if (note.textContent === message) note.textContent = "";
       }, 3500);
     }
 
     document.getElementById("project-form").addEventListener("submit", (e) => {
       e.preventDefault();
+      const nameEl = document.getElementById("project-name");
+      const urlEl = document.getElementById("project-url");
+      const descEl = document.getElementById("project-desc");
+      const stackEl = document.getElementById("project-stack");
 
-      const nameInput = document.getElementById("project-name");
-      const urlInput = document.getElementById("project-url");
-      const descInput = document.getElementById("project-desc");
-      const stackInput = document.getElementById("project-stack");
-
-      const name = nameInput.value.trim();
-      const url = normalizeUrl(urlInput.value);
-      const description = descInput.value.trim();
-      const stack = stackInput.value.trim();
-
+      const name = nameEl.value.trim();
+      const url = normalizeUrl(urlEl.value);
       if (!name || !url) return;
 
       const projects = loadProjects();
@@ -730,19 +873,15 @@
         id: "proj_" + Date.now(),
         name,
         url,
-        description: description || "Project developed by NDORERE Jésus Marie.",
-        stack: stack || "Software",
+        description: descEl.value.trim() || "Project developed by NDORERE Jésus Marie.",
+        stack: stackEl.value.trim() || "Software",
         icon: "folder-git-2",
         isDefault: false
       });
 
       saveProjects(projects);
       renderProjects();
-
-      nameInput.value = "";
-      urlInput.value = "";
-      descInput.value = "";
-      stackInput.value = "";
+      nameEl.value = urlEl.value = descEl.value = stackEl.value = "";
       setStatus(`Added "${name}" to your projects list.`);
     });
 
@@ -752,10 +891,9 @@
       setStatus("Default projects restored.");
     });
 
+    initCv();
     renderProjects();
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
+    if (window.lucide) window.lucide.createIcons();
   </script>
 </body>
 </html>
